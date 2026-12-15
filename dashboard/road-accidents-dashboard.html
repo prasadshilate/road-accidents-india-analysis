@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road Accidents in India — Data + Law Analysis | by Prasad Shilate</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#0B1622;color:#E8F0F7;line-height:1.5}
+header{background:linear-gradient(180deg,#102944,#0B1622);color:#fff;border-bottom:1px solid #22384E}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header .wrap{padding-top:32px;padding-bottom:28px}
+header h1{margin:0 0 8px;font-size:30px;line-height:1.25;color:#fff}
+header p{margin:0;color:#A9BAC9;max-width:820px}
+.byline{color:#E53935;font-weight:bold;margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{border:1px solid #35526E;background:#13293D;color:#fff;font-weight:bold;font-size:13px;padding:8px 16px;border-radius:999px}
+main.wrap{padding-top:24px;padding-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.card{background:#15222F;border:1px solid #263D55;border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;justify-content:flex-start;min-height:118px}
+.card .big{font-size:34px;font-weight:bold;color:#E53935;line-height:1.15;font-variant-numeric:tabular-nums}
+.card .lab3{color:#fff;font-weight:bold;font-size:15px;margin-top:8px;line-height:1.4}
+.card .sub{color:#93A9BC;font-size:13px;margin-top:6px;line-height:1.45}
+section{background:#0F1E2E;border:1px solid #22384E;border-radius:16px;padding:22px 24px;margin-bottom:16px}
+h2{margin:0 0 14px;font-size:20px;line-height:1.35;padding-bottom:10px;border-bottom:1px solid #22384E;color:#fff}
+h3{margin:18px 0 10px;font-size:15px;color:#9FC3E5}
+h3:first-of-type{margin-top:4px}
+p{margin:0 0 12px;color:#D7E4EF}
+b{color:#fff}
+.note{color:#93A9BC;font-size:13px;line-height:1.55;margin:12px 0 0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.grid-2>section,.grid-2>div{margin-bottom:16px}
+.grid-2>div>h3{margin-top:0}
+.row{display:grid;grid-template-columns:270px 1fr minmax(120px,195px);grid-template-areas:"lab track val";align-items:center;column-gap:12px;margin:7px 0}
+.lab{grid-area:lab;font-size:13px;text-align:right;line-height:1.35;color:#C7D5E2}
+.track{grid-area:track;background:#22384E;border-radius:4px;height:20px;overflow:hidden}
+.bar{height:100%;border-radius:4px;min-width:2px}
+.val{grid-area:val;font-size:13px;font-weight:bold;color:#DCE8F2;font-variant-numeric:tabular-nums;line-height:1.35}
+.grid-2 .row{grid-template-columns:115px 1fr 62px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid #22384E;padding:9px 10px;text-align:left;vertical-align:top;color:#D7E4EF}
+th{background:#1C3A57;color:#fff;font-size:13px}
+tr:last-child td{border-bottom:none}
+table.law td:nth-child(4),table.law th:nth-child(4){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#stateOut td:nth-child(n+2),#stateOut th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+select{padding:9px 12px;font-size:15px;border:2px solid #35526E;color:#fff;font-weight:bold;border-radius:8px;width:min(340px,100%);background:#15222F}
+.clock-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.clock-box{background:#1C2F42;border:1px solid #2A435E;border-radius:16px;padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.clock-box .lab2{font-size:13px;color:#A9BAC9;font-weight:bold;text-transform:uppercase;letter-spacing:.06em}
+#counter,#yearCounter{font-size:46px;font-weight:bold;color:#E53935;line-height:1.1;margin:6px 0;font-variant-numeric:tabular-nums}
+.ring-wrap{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.ring{width:150px;height:150px;flex:0 0 auto}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:#2A435E}
+.ring .fg{stroke:#E53935;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring-num{font-size:34px;font-weight:bold;fill:#E53935}
+.ring-sub{font-size:12px;fill:#A9BAC9}
+input[type=range]{width:100%;accent-color:#E53935;margin:8px 0 2px}
+.slider-out{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px}
+.slider-out .card{min-height:0;text-align:center;align-items:center}
+.slider-out .big{font-size:26px}
+@media(max-width:900px){.clock-grid{grid-template-columns:1fr}.slider-out{grid-template-columns:repeat(2,1fr)}}
+footer{color:#7E96AB;font-size:12px;line-height:1.6}
+footer .wrap{padding-top:8px;padding-bottom:32px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}}
+@media(max-width:640px){
+.wrap{padding-left:14px;padding-right:14px}
+header h1{font-size:24px}
+section{padding:18px 16px}
+.card{min-height:0}
+.row,.grid-2 .row{grid-template-columns:1fr minmax(105px,150px);grid-template-areas:"lab lab" "track val";row-gap:3px;margin:10px 0}
+.lab{text-align:left;font-weight:bold}
+}
+@media(max-width:460px){.cards{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><h1>Road Accidents in India — Data + Law Analysis</h1>
+<p class="byline">by Prasad Shilate</p>
+<p>Official MoRTH data, connected with the Motor Vehicles Act sections behind each violation.</p>
+<div class="pills"><span class="pill">2025 headline data</span><span class="pill">2018–2025 year trend</span><span class="pill">36 states &amp; UTs</span><span class="pill">Motor Vehicles Act sections</span><span class="pill">SQL · Python · Data Visualisation</span></div></div></header>
+<main class="wrap">
+<div class="cards">
+<div class="card"><div class="big">5,03,945</div><div class="lab3">Accidents in India, 2025</div><div class="sub">Up 3.3% from 2024 (4,87,707)</div></div>
+<div class="card"><div class="big">1,84,769</div><div class="lab3">Deaths in India, 2025</div><div class="sub">Highest on record — 506 deaths every day</div></div>
+<div class="card"><div class="big">70.4%</div><div class="lab3">of 2025 deaths by over-speeding</div><div class="sub">1,30,134 deaths · Section 183</div></div>
+<div class="card"><div class="big">59,161</div><div class="lab3">deaths with no helmet, 2025</div><div class="sub">32.0% of all deaths · Section 194D</div></div>
+</div>
+
+<section><h2>⏱️ 1 death every 2.84 minutes — the risk clock</h2>
+<div class="clock-grid">
+<div class="clock-box"><div class="lab2">Estimated deaths so far today</div>
+<div id="counter">0</div>
+<div class="lab2">Estimated deaths so far this year</div>
+<div id="yearCounter">0</div></div>
+<div class="clock-box"><div class="ring-wrap">
+<svg class="ring" viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="68"></circle>
+<circle class="fg" id="ringFg" cx="80" cy="80" r="68" stroke-dasharray="427.3" stroke-dashoffset="427.3"></circle>
+<text class="ring-num" id="ringNum" x="80" y="82" text-anchor="middle">171</text>
+<text class="ring-sub" x="80" y="104" text-anchor="middle">seconds</text></svg>
+<div style="text-align:left;max-width:260px"><b>Your risk clock</b>
+<p class="note" style="margin-top:6px">At the 2025 rate (506 deaths/day), one person dies on
+Indian roads every <b>2.84 minutes (171 seconds)</b>. The ring counts down one such
+interval, again and again.</p></div>
+</div></div>
+</div>
+<p class="note">Live estimates from the 2025 average rate — not real-time counts.</p></section>
+
+<section><h2>Deaths per year, 2018–2025</h2>
+<div class="row"><span class="lab">2018</span><div class="track"><div class="bar" style="width:81.9%;background:#E53935"></div></div><span class="val">151,417</span></div>
+<div class="row"><span class="lab">2019</span><div class="track"><div class="bar" style="width:81.8%;background:#E53935"></div></div><span class="val">151,113</span></div>
+<div class="row"><span class="lab">2020</span><div class="track"><div class="bar" style="width:71.3%;background:#E53935"></div></div><span class="val">131,714</span></div>
+<div class="row"><span class="lab">2021</span><div class="track"><div class="bar" style="width:83.3%;background:#E53935"></div></div><span class="val">153,972</span></div>
+<div class="row"><span class="lab">2022</span><div class="track"><div class="bar" style="width:91.2%;background:#E53935"></div></div><span class="val">168,491</span></div>
+<div class="row"><span class="lab">2023</span><div class="track"><div class="bar" style="width:93.6%;background:#E53935"></div></div><span class="val">172,890</span></div>
+<div class="row"><span class="lab">2024</span><div class="track"><div class="bar" style="width:95.9%;background:#E53935"></div></div><span class="val">177,175</span></div>
+<div class="row"><span class="lab">2025</span><div class="track"><div class="bar" style="width:100.0%;background:#E53935"></div></div><span class="val">184,769</span></div>
+<h3>🎚️ Explore any year, 2018–2025</h3>
+<input type="range" id="yearSlider" min="2018" max="2025" step="1" value="2025">
+<div class="slider-out">
+<div class="card"><div class="big" id="ysYear">2025</div><div class="sub">Year</div></div>
+<div class="card"><div class="big" id="ysAcc">—</div><div class="sub">Accidents</div></div>
+<div class="card"><div class="big" id="ysDeaths">—</div><div class="sub">Deaths</div></div>
+<div class="card"><div class="big" id="ysSev">—</div><div class="sub">Severity (deaths/100 accidents)</div></div>
+</div>
+<p class="note" id="ysNote"></p>
+<p class="note">The 2020–21 fall was the COVID lockdown period. Deaths in 2025 are 22.3%
+higher than in 2019, the year fines were increased — so higher fines alone have not
+reduced deaths. (2018–2025: one consistent MoRTH series.)</p></section>
+
+<section><h2>What kills people? Causes of death, 2023 — with the law</h2>
+<div class="row"><span class="lab">Over-speeding (Section 183)</span><div class="track"><div class="bar" style="width:100.0%;background:#5B9BD5"></div></div><span class="val">117,682 (68.1%)</span></div>
+<div class="row"><span class="lab">Other causes</span><div class="track"><div class="bar" style="width:32.6%;background:#5B9BD5"></div></div><span class="val">38,400 (22.2%)</span></div>
+<div class="row"><span class="lab">Driving on wrong side / lane indiscipline (Section 184)</span><div class="track"><div class="bar" style="width:8.0%;background:#5B9BD5"></div></div><span class="val">9,432 (5.5%)</span></div>
+<div class="row"><span class="lab">Drunken driving (Section 185)</span><div class="track"><div class="bar" style="width:3.1%;background:#5B9BD5"></div></div><span class="val">3,674 (2.1%)</span></div>
+<div class="row"><span class="lab">Use of mobile phone while driving (Section 184)</span><div class="track"><div class="bar" style="width:2.5%;background:#5B9BD5"></div></div><span class="val">2,884 (1.7%)</span></div>
+<div class="row"><span class="lab">Jumping red light (Section 184)</span><div class="track"><div class="bar" style="width:0.7%;background:#5B9BD5"></div></div><span class="val">818 (0.5%)</span></div>
+<p class="note">Over-speeding alone: 3,28,727 accidents and 1,17,682 deaths in 2023.
+Mobile phone use is the most deadly violation per accident
+(40.5 deaths per 100 accidents), then drunken driving (40.2). 2025 update: over-speeding deaths rose to 1,30,134 (70.4% of all deaths) and wrong-side driving killed 8,751 — the full 2025 violation table was not in the released reporting, so the chart above stays 2023.</p></section>
+
+<section><h2>Collision types, 2025</h2>
+<p>Hit from back (rear-end): <b>25.9%</b> of accidents, <b>23.9%</b> of deaths (44,114). Head-on collision: 19.2% of accidents, 18.9% of deaths (34,852). Hit from side: 17.5% of accidents. Hit and run: only 10.7% of accidents but <b>15.5%</b> of deaths — far deadlier than average.</p></section>
+
+<section><h2>The law behind each violation (Motor Vehicles Act)</h2>
+<div class="table-wrap"><table class="law"><tr><th>Violation</th><th>Section</th><th>Penalty (central Act)</th><th>Deaths 2023</th></tr>
+<tr><td>Over-speeding</td><td>183</td><td>₹1,000–₹2,000 (light vehicle)</td><td>1,17,682</td></tr>
+<tr><td>Wrong-side / lane indiscipline</td><td>184</td><td>₹1,000–₹5,000 and/or 6 months–1 year jail</td><td>9,432</td></tr>
+<tr><td>Drunken driving</td><td>185</td><td>Up to ₹10,000 and/or up to 6 months jail (first offence)</td><td>3,674</td></tr>
+<tr><td>Mobile phone while driving</td><td>184</td><td>₹1,000–₹5,000 and/or 6 months–1 year jail</td><td>2,884</td></tr>
+<tr><td>Jumping red light</td><td>184</td><td>₹1,000–₹5,000 and/or 6 months–1 year jail</td><td>818</td></tr>
+<tr><td>No helmet</td><td>129 / 194D</td><td>₹1,000 + 3-month licence disqualification</td><td>54,568</td></tr>
+<tr><td>No seat belt</td><td>194B</td><td>₹1,000</td><td>16,025</td></tr>
+<tr><td>Driving without licence</td><td>3 / 181</td><td>₹5,000 and/or up to 3 months jail</td><td>—</td></tr>
+</table></div>
+<p class="note">Central Act penalties; states may notify different compounding amounts.</p></section>
+
+<section><h2>Most deaths by state, 2025 (top states reported)</h2>
+<div class="row"><span class="lab">Uttar Pradesh</span><div class="track"><div class="bar" style="width:100.0%;background:#E53935"></div></div><span class="val">27,205</span></div>
+<div class="row"><span class="lab">Tamil Nadu</span><div class="track"><div class="bar" style="width:68.0%;background:#E53935"></div></div><span class="val">18,503</span></div>
+<div class="row"><span class="lab">Maharashtra</span><div class="track"><div class="bar" style="width:58.9%;background:#E53935"></div></div><span class="val">16,030</span></div>
+<div class="row"><span class="lab">Madhya Pradesh</span><div class="track"><div class="bar" style="width:58.7%;background:#E53935"></div></div><span class="val">15,976</span></div>
+<div class="row"><span class="lab">Karnataka</span><div class="track"><div class="bar" style="width:45.4%;background:#E53935"></div></div><span class="val">12,343</span></div>
+<p class="note">Uttar Pradesh deaths jumped 12.8% in one year (24,118 in 2024 to 27,205 in 2025). Tamil Nadu has the most accidents (71,221 in 2025). Maharashtra is 3rd in deaths. Full 36-state 2025 table was not in the released reporting, so the severity ranking below stays 2024.</p></section>
+
+<section><h2>State safety ranking — severity (deaths per 100 accidents), 2024</h2>
+<p class="note">States with 1,000+ accidents only, so small states do not distort the rank.
+India average: 36.3.</p>
+<div class="grid-2">
+<div><h3>Most dangerous per accident</h3>
+<div class="row"><span class="lab">Bihar</span><div class="track"><div class="bar" style="width:100.0%;background:#E53935"></div></div><span class="val">80.5</span></div>
+<div class="row"><span class="lab">Jharkhand</span><div class="track"><div class="bar" style="width:98.4%;background:#E53935"></div></div><span class="val">79.2</span></div>
+<div class="row"><span class="lab">Punjab</span><div class="track"><div class="bar" style="width:97.5%;background:#E53935"></div></div><span class="val">78.5</span></div>
+<div class="row"><span class="lab">Uttarakhand</span><div class="track"><div class="bar" style="width:77.5%;background:#E53935"></div></div><span class="val">62.4</span></div>
+<div class="row"><span class="lab">Uttar Pradesh</span><div class="track"><div class="bar" style="width:65.1%;background:#E53935"></div></div><span class="val">52.4</span></div>
+<div class="row"><span class="lab">Odisha</span><div class="track"><div class="bar" style="width:61.6%;background:#E53935"></div></div><span class="val">49.6</span></div></div>
+<div><h3>Safest per accident</h3>
+<div class="row"><span class="lab">Tamil Nadu</span><div class="track"><div class="bar" style="width:33.9%;background:#43A047"></div></div><span class="val">27.3</span></div>
+<div class="row"><span class="lab">Madhya Pradesh</span><div class="track"><div class="bar" style="width:32.4%;background:#43A047"></div></div><span class="val">26.1</span></div>
+<div class="row"><span class="lab">Puducherry</span><div class="track"><div class="bar" style="width:18.9%;background:#43A047"></div></div><span class="val">15.2</span></div>
+<div class="row"><span class="lab">J & K</span><div class="track"><div class="bar" style="width:17.8%;background:#43A047"></div></div><span class="val">14.3</span></div>
+<div class="row"><span class="lab">Goa</span><div class="track"><div class="bar" style="width:13.3%;background:#43A047"></div></div><span class="val">10.7</span></div>
+<div class="row"><span class="lab">Kerala</span><div class="track"><div class="bar" style="width:9.8%;background:#43A047"></div></div><span class="val">7.9</span></div></div>
+</div>
+<p class="note">Bihar: 80.5 deaths per 100 accidents. Kerala: only 7.9 — Kerala reports many
+accidents but far fewer deaths per accident.</p></section>
+
+<section><h2>Maharashtra deep-dive</h2>
+<div class="row"><span class="lab">2022</span><div class="track"><div class="bar" style="width:96.9%;background:#5B9BD5"></div></div><span class="val">33,383 accidents, 15,224 deaths</span></div>
+<div class="row"><span class="lab">2023</span><div class="track"><div class="bar" style="width:97.8%;background:#5B9BD5"></div></div><span class="val">35,243 accidents, 15,366 deaths</span></div>
+<div class="row"><span class="lab">2024</span><div class="track"><div class="bar" style="width:100.0%;background:#5B9BD5"></div></div><span class="val">36,118 accidents, 15,715 deaths</span></div>
+<p class="note">2023: 35,243 accidents (6th in India), 15,366 deaths (3rd in India,
+8.9% of all India deaths), severity 43.6 vs India 36.0.
+2022→2024: accidents +8.2%, deaths +3.2%.<br>2025: 36,766 accidents, 16,030 deaths (3rd in India, 8.7% of India deaths), severity 43.6 vs India 36.7.</p></section>
+
+<section><h2>Check your state (2022–2024)</h2>
+<select id="stateSel"></select>
+<div id="stateOut" class="table-wrap" style="margin-top:14px"></div></section>
+
+<div class="grid-2">
+<section><h2>💡 Lives we can save (what-if estimate)</h2>
+<p>If no-helmet deaths were <b>halved</b>, about <b>29,580 lives/year</b> could be saved
+(16.0% of all road deaths). If over-speeding deaths fell by just <b>10%</b>, about
+<b>13,013 lives/year</b> could be saved.</p>
+<p class="note">Simple arithmetic estimate from 2025 MoRTH counts — an indication of scale,
+not a promise.</p></section>
+
+<section><h2>🔮 2027 forecast (indicative)</h2>
+<p>On the 2023–2025 trend, India could reach about <b>5,25,788 accidents</b> and
+<b>1,96,096 deaths</b> in 2027 if nothing changes.</p>
+<p class="note">Simple linear trend line — indicative only, not a prediction model.</p></section>
+</div>
+
+<section><h2>Who dies?</h2>
+<p>Two-wheeler riders: <b>88,070 deaths, 47.7%</b> of all deaths (2025). Pedestrians: <b>37,681 (20.4%)</b>. No helmet: 59,161 deaths; no seat belt: 14,712. Age 18–45 was 66.4% of deaths in 2023 — mostly working-age people.
+National Highways: 67,644 deaths (36.6%) on just ~2.1% of the road network; State Highways: 40,269 (21.8%);
+other roads: 76,856 (41.6%).</p></section>
+</main>
+<footer><div class="wrap">Sources: MoRTH "Road Accidents in India 2025" (released Dec 2026; 2025 headline/highway/collision/helmet/top-state figures via PTI and news reporting of the report — official PDF not yet indexed) and "Road Accidents in India 2023" (violation table); Rajya Sabha Unstarred Question
+No. 2989, Annexure-I (state-wise 2022–2024, MoRTH answer); MoRTH year series 2018–2025.
+Severity = deaths per 100 accidents, computed from the same tables.
+Per-lakh-population ranking is not shown because official projected-population figures
+were not obtained — severity is used instead. Dashboard by Prasad Shilate.</div></footer>
+<script>
+const DATA = {"Andaman & Nicobar Islands": [[2022.0, 141.0, 19.0, 13.5], [2023.0, 143.0, 24.0, 16.8], [2024.0, 135.0, 29.0, 21.5]], "Andhra Pradesh": [[2022.0, 21249.0, 8293.0, 39.0], [2023.0, 19949.0, 8137.0, 40.8], [2024.0, 19557.0, 8346.0, 42.7]], "Arunachal Pradesh": [[2022.0, 227.0, 148.0, 65.2], [2023.0, 287.0, 145.0, 50.5], [2024.0, 277.0, 168.0, 60.6]], "Assam": [[2022.0, 7023.0, 2994.0, 42.6], [2023.0, 7421.0, 3296.0, 44.4], [2024.0, 7848.0, 3351.0, 42.7]], "Bihar": [[2022.0, 10801.0, 8898.0, 82.4], [2023.0, 11014.0, 8873.0, 80.6], [2024.0, 11610.0, 9347.0, 80.5]], "Chandigarh": [[2022.0, 237.0, 83.0, 35.0], [2023.0, 182.0, 67.0, 36.8], [2024.0, 169.0, 75.0, 44.4]], "Chhattisgarh": [[2022.0, 13279.0, 5834.0, 43.9], [2023.0, 13468.0, 6166.0, 45.8], [2024.0, 14857.0, 6945.0, 46.7]], "Dadra & Nagar Haveli": [[2022.0, 196.0, 90.0, 45.9], [2023.0, 182.0, 74.0, 40.7], [2024.0, 152.0, 95.0, 62.5]], "Delhi": [[2022.0, 5652.0, 1461.0, 25.8], [2023.0, 5834.0, 1457.0, 25.0], [2024.0, 5657.0, 1551.0, 27.4]], "Goa": [[2022.0, 3011.0, 271.0, 9.0], [2023.0, 2846.0, 290.0, 10.2], [2024.0, 2682.0, 286.0, 10.7]], "Gujarat": [[2022.0, 15751.0, 7618.0, 48.4], [2023.0, 16349.0, 7854.0, 48.0], [2024.0, 15588.0, 7717.0, 49.5]], "Haryana": [[2022.0, 10429.0, 4915.0, 47.1], [2023.0, 10463.0, 4968.0, 47.5], [2024.0, 9806.0, 4689.0, 47.8]], "Himachal Pradesh": [[2022.0, 2597.0, 1032.0, 39.7], [2023.0, 2253.0, 889.0, 39.5], [2024.0, 2156.0, 869.0, 40.3]], "J & K": [[2022.0, 6092.0, 805.0, 13.2], [2023.0, 6298.0, 893.0, 14.2], [2024.0, 5808.0, 831.0, 14.3]], "Jharkhand": [[2022.0, 5175.0, 3898.0, 75.3], [2023.0, 5315.0, 4173.0, 78.5], [2024.0, 5196.0, 4114.0, 79.2]], "Karnataka": [[2022.0, 39762.0, 11702.0, 29.4], [2023.0, 43440.0, 12321.0, 28.4], [2024.0, 43062.0, 12390.0, 28.8]], "Kerala": [[2022.0, 43910.0, 4317.0, 9.8], [2023.0, 48091.0, 4080.0, 8.5], [2024.0, 48834.0, 3880.0, 7.9]], "Ladakh": [[2022.0, 374.0, 62.0, 16.6], [2023.0, 289.0, 59.0, 20.4], [2024.0, 264.0, 61.0, 23.1]], "Lakshadweep": [[2022.0, 3.0, 2.0, 66.7], [2023.0, 1.0, 0.0, 0.0], [2024.0, 0.0, 0.0, null]], "Madhya Pradesh": [[2022.0, 54432.0, 13427.0, 24.7], [2023.0, 55327.0, 13798.0, 24.9], [2024.0, 56669.0, 14791.0, 26.1]], "Maharashtra": [[2022.0, 33383.0, 15224.0, 45.6], [2023.0, 35243.0, 15366.0, 43.6], [2024.0, 36118.0, 15715.0, 43.5]], "Manipur": [[2022.0, 508.0, 127.0, 25.0], [2023.0, 398.0, 73.0, 18.3], [2024.0, 299.0, 72.0, 24.1]], "Meghalaya": [[2022.0, 246.0, 162.0, 65.9], [2023.0, 223.0, 168.0, 75.3], [2024.0, 269.0, 197.0, 73.2]], "Mizoram": [[2022.0, 133.0, 113.0, 85.0], [2023.0, 106.0, 96.0, 90.6], [2024.0, 118.0, 110.0, 93.2]], "Nagaland": [[2022.0, 489.0, 73.0, 14.9], [2023.0, 303.0, 86.0, 28.4], [2024.0, 129.0, 62.0, 48.1]], "Odisha": [[2022.0, 11663.0, 5467.0, 46.9], [2023.0, 11992.0, 5739.0, 47.9], [2024.0, 12375.0, 6142.0, 49.6]], "Puducherry": [[2022.0, 1181.0, 181.0, 15.3], [2023.0, 1308.0, 149.0, 11.4], [2024.0, 1431.0, 218.0, 15.2]], "Punjab": [[2022.0, 6138.0, 4756.0, 77.5], [2023.0, 6269.0, 4829.0, 77.0], [2024.0, 6063.0, 4759.0, 78.5]], "Rajasthan": [[2022.0, 23614.0, 11104.0, 47.0], [2023.0, 24694.0, 11762.0, 47.6], [2024.0, 24838.0, 11790.0, 47.5]], "Sikkim": [[2022.0, 211.0, 92.0, 43.6], [2023.0, 182.0, 57.0, 31.3], [2024.0, 149.0, 67.0, 45.0]], "Tamil Nadu": [[2022.0, 64105.0, 17884.0, 27.9], [2023.0, 67213.0, 18347.0, 27.3], [2024.0, 67526.0, 18449.0, 27.3]], "Telangana": [[2022.0, 21619.0, 7559.0, 35.0], [2023.0, 22903.0, 7660.0, 33.4], [2024.0, 25986.0, 7949.0, 30.6]], "Tripura": [[2022.0, 575.0, 241.0, 41.9], [2023.0, 577.0, 261.0, 45.2], [2024.0, 578.0, 226.0, 39.1]], "Uttar Pradesh": [[2022.0, 41746.0, 22595.0, 54.1], [2023.0, 44534.0, 23652.0, 53.1], [2024.0, 46052.0, 24118.0, 52.4]], "Uttarakhand": [[2022.0, 1674.0, 1042.0, 62.2], [2023.0, 1691.0, 1054.0, 62.3], [2024.0, 1747.0, 1090.0, 62.4]], "West Bengal": [[2022.0, 13686.0, 6002.0, 43.9], [2023.0, 13795.0, 6027.0, 43.7], [2024.0, 13702.0, 6676.0, 48.7]]};
+const TREND = {"2018": [467044, 151417, 32.4], "2019": [449002, 151113, 33.7], "2020": [366138, 131714, 36.0], "2021": [412432, 153972, 37.3], "2022": [461312, 168491, 36.5], "2023": [480583, 172890, 36.0], "2024": [487707, 177175, 36.3], "2025": [503945, 184769, 36.7]};
+const INDIA_SEV = {2022:36.5, 2023:36.0, 2024:36.3};
+const sel = document.getElementById('stateSel');
+Object.keys(DATA).sort().forEach(s => {
+  const o = document.createElement('option'); o.value = s; o.textContent = s;
+  if (s === 'Maharashtra') o.selected = true; sel.appendChild(o);
+});
+function show() {
+  const rows = DATA[sel.value] || DATA['Maharashtra'];
+  let h = '<table><tr><th>Year</th><th>Accidents</th><th>Deaths</th>' +
+          '<th>Severity (deaths/100 accidents)</th><th>State vs India</th></tr>';
+  rows.forEach(r => { const ind = INDIA_SEV[r[0]];
+    const cmp = (r[3] === null || !ind) ? '—' :
+      (r[3] > ind ? '▲ ' + (r[3]-ind).toFixed(1) + ' above India (' + ind + ')'
+                  : '▼ ' + (ind-r[3]).toFixed(1) + ' below India (' + ind + ')');
+    h += `<tr><td>${r[0]}</td><td>${r[1].toLocaleString('en-IN')}</td>` +
+    `<td>${r[2].toLocaleString('en-IN')}</td><td>${r[3] === null ? '—' : r[3]}</td><td>${cmp}</td></tr>`; });
+  document.getElementById('stateOut').innerHTML = h + '</table>';
+}
+sel.addEventListener('change', show); show();
+// Deaths-so-far-today estimate: 506.2/day at 2025 rate
+const RATE = 184769 / (365*86400);  // deaths per second, 2025 average (estimate)
+function tick() {
+  const now = new Date();
+  const secsToday = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
+  const yearStart = new Date(now.getFullYear(), 0, 1);
+  const secsYear = (now - yearStart) / 1000;
+  document.getElementById('counter').textContent =
+    Math.floor(secsToday * RATE).toLocaleString('en-IN');
+  document.getElementById('yearCounter').textContent =
+    Math.floor(secsYear * RATE).toLocaleString('en-IN');
+  const INTERVAL = 171;  // seconds per death at 2025 rate
+  const left = INTERVAL - (Math.floor(Date.now()/1000) % INTERVAL);
+  document.getElementById('ringNum').textContent = left;
+  document.getElementById('ringFg').style.strokeDashoffset =
+    (427.3 * (1 - left / INTERVAL)).toFixed(1);
+}
+tick(); setInterval(tick, 1000);
+// Year slider
+const slider = document.getElementById('yearSlider');
+function showYear() {
+  const y = TREND[slider.value] || TREND['2025'];
+  document.getElementById('ysYear').textContent = slider.value;
+  document.getElementById('ysAcc').textContent = y[0].toLocaleString('en-IN');
+  document.getElementById('ysDeaths').textContent = y[1].toLocaleString('en-IN');
+  document.getElementById('ysSev').textContent = y[2];
+  document.getElementById('ysNote').textContent =
+    (slider.value === '2020' || slider.value === '2021')
+      ? 'COVID lockdown period — the fall is not because of the 2019 fine increase.'
+      : (slider.value === '2019' ? 'Fines increased in September 2019.'
+      : (slider.value === '2025' ? 'Highest deaths on record. 506 deaths per day.' : ''));
+}
+slider.addEventListener('input', showYear); showYear();
+</script></body></html>
