@@ -1,0 +1,199 @@
+{
+  "india_2025": {
+    "accidents": 503945,
+    "fatalities": 184769,
+    "severity": 36.7,
+    "deaths_per_day": 506,
+    "minutes_per_death": 2.84
+  },
+  "top_cause": {
+    "cause": "Over-speeding",
+    "accidents": 328727,
+    "fatalities": 117682,
+    "share_of_accidents_pct": 68.4,
+    "share_of_fatalities_pct": 68.1,
+    "severity_deaths_per_100_accidents": 35.8,
+    "mv_act_section": "Section 183"
+  },
+  "deadliest_violation": {
+    "cause": "Use of mobile phone while driving",
+    "accidents": 7122,
+    "fatalities": 2884,
+    "share_of_accidents_pct": 1.5,
+    "share_of_fatalities_pct": 1.7,
+    "severity_deaths_per_100_accidents": 40.5,
+    "mv_act_section": "Section 184"
+  },
+  "no_helmet_deaths_2025": 59161,
+  "no_seat_belt_deaths_2025": 14712,
+  "overspeeding_deaths_2025": 130134,
+  "severity_highest_2024": [
+    {
+      "state_ut": "Bihar",
+      "accidents": 11610,
+      "fatalities": 9347,
+      "severity_deaths_per_100_accidents": 80.5
+    },
+    {
+      "state_ut": "Jharkhand",
+      "accidents": 5196,
+      "fatalities": 4114,
+      "severity_deaths_per_100_accidents": 79.2
+    },
+    {
+      "state_ut": "Punjab",
+      "accidents": 6063,
+      "fatalities": 4759,
+      "severity_deaths_per_100_accidents": 78.5
+    },
+    {
+      "state_ut": "Uttarakhand",
+      "accidents": 1747,
+      "fatalities": 1090,
+      "severity_deaths_per_100_accidents": 62.4
+    },
+    {
+      "state_ut": "Uttar Pradesh",
+      "accidents": 46052,
+      "fatalities": 24118,
+      "severity_deaths_per_100_accidents": 52.4
+    }
+  ],
+  "severity_lowest_2024": [
+    {
+      "state_ut": "Kerala",
+      "accidents": 48834,
+      "fatalities": 3880,
+      "severity_deaths_per_100_accidents": 7.9
+    },
+    {
+      "state_ut": "Goa",
+      "accidents": 2682,
+      "fatalities": 286,
+      "severity_deaths_per_100_accidents": 10.7
+    },
+    {
+      "state_ut": "J & K",
+      "accidents": 5808,
+      "fatalities": 831,
+      "severity_deaths_per_100_accidents": 14.3
+    },
+    {
+      "state_ut": "Puducherry",
+      "accidents": 1431,
+      "fatalities": 218,
+      "severity_deaths_per_100_accidents": 15.2
+    },
+    {
+      "state_ut": "Madhya Pradesh",
+      "accidents": 56669,
+      "fatalities": 14791,
+      "severity_deaths_per_100_accidents": 26.1
+    }
+  ],
+  "most_deaths_2024": [
+    {
+      "state_ut": "Uttar Pradesh",
+      "accidents": 46052,
+      "fatalities": 24118
+    },
+    {
+      "state_ut": "Tamil Nadu",
+      "accidents": 67526,
+      "fatalities": 18449
+    },
+    {
+      "state_ut": "Maharashtra",
+      "accidents": 36118,
+      "fatalities": 15715
+    },
+    {
+      "state_ut": "Madhya Pradesh",
+      "accidents": 56669,
+      "fatalities": 14791
+    },
+    {
+      "state_ut": "Karnataka",
+      "accidents": 43062,
+      "fatalities": 12390
+    }
+  ],
+  "most_accidents_2024": [
+    {
+      "state_ut": "Tamil Nadu",
+      "accidents": 67526,
+      "fatalities": 18449
+    },
+    {
+      "state_ut": "Madhya Pradesh",
+      "accidents": 56669,
+      "fatalities": 14791
+    },
+    {
+      "state_ut": "Kerala",
+      "accidents": 48834,
+      "fatalities": 3880
+    },
+    {
+      "state_ut": "Uttar Pradesh",
+      "accidents": 46052,
+      "fatalities": 24118
+    },
+    {
+      "state_ut": "Karnataka",
+      "accidents": 43062,
+      "fatalities": 12390
+    }
+  ],
+  "maharashtra": {
+    "by_year": [
+      {
+        "state_ut": "Maharashtra",
+        "year": 2022,
+        "accidents": 33383,
+        "fatalities": 15224,
+        "severity_deaths_per_100_accidents": 45.6
+      },
+      {
+        "state_ut": "Maharashtra",
+        "year": 2023,
+        "accidents": 35243,
+        "fatalities": 15366,
+        "severity_deaths_per_100_accidents": 43.6
+      },
+      {
+        "state_ut": "Maharashtra",
+        "year": 2024,
+        "accidents": 36118,
+        "fatalities": 15715,
+        "severity_deaths_per_100_accidents": 43.5
+      }
+    ],
+    "rank_accidents_2023": 6,
+    "rank_deaths_2023": 3,
+    "share_of_india_deaths_2023_pct": 8.9,
+    "growth_accidents_2022_2024_pct": 8.2,
+    "growth_deaths_2022_2024_pct": 3.2,
+    "year_2025": {
+      "accidents": 36766,
+      "fatalities": 16030,
+      "severity": 43.6,
+      "rank_deaths": 3,
+      "share_of_india_deaths_pct": 8.7
+    }
+  },
+  "fine_change_note": {
+    "deaths_2019": 151113,
+    "deaths_2025": 184769,
+    "change_pct": 22.3
+  },
+  "what_if_estimate": {
+    "halve_no_helmet_deaths_saves": 29580,
+    "halve_no_helmet_share_pct": 16.0,
+    "cut_overspeeding_deaths_10pct_saves": 13013
+  },
+  "forecast_2027_indicative": {
+    "accidents_2027": 525788,
+    "fatalities_2027": 196096
+  }
+}
