@@ -1,0 +1,16 @@
+year,category,group,fatalities,share_of_all_fatalities_pct,mv_act_section
+2023,Safety device not used,No helmet,54568,31.6,Section 129 / 194D
+2023,Safety device not used,No seat belt,16025,9.3,Section 194B
+2023,Road user type,Two-wheeler riders,,44.8,Section 129 / 194D
+2023,Road user type,Pedestrians,,20.4,-
+2023,Age group,Age 18-45 years,,66.4,-
+2023,Road type,National Highways,63112,36.5,-
+2023,Road type,State Highways,39439,22.8,-
+2023,Road type,Other roads,70339,40.7,-
+2025,Safety device not used,No helmet,59161,32.0,Section 129 / 194D
+2025,Safety device not used,No seat belt,14712,8.0,Section 194B
+2025,Road user type,Two-wheeler riders,88070,47.7,Section 129 / 194D
+2025,Road user type,Pedestrians,37681,20.4,-
+2025,Road type,National Highways,67644,36.6,-
+2025,Road type,State Highways,40269,21.8,-
+2025,Road type,Other roads,76856,41.6,-
